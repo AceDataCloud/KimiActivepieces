@@ -1,0 +1,225 @@
+{
+  "logoSha256": "294046b1ff12b59ea677d0dea4da6b01ab3c014f62e6ef7c548479e270890bcc",
+  "cases": [
+    {
+      "name": "complete_once",
+      "action": "complete_text",
+      "input": {
+        "prompt": "Summarize: Our team shipped the update on Tuesday.",
+        "confirmed": true
+      },
+      "route": "/kimi/chat/completions",
+      "request": {
+        "model": "kimi-k3",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Summarize: Our team shipped the update on Tuesday."
+          }
+        ],
+        "max_tokens": 2048,
+        "stream": false
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "model": "kimi-k3",
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "The update shipped on Tuesday.",
+                "reasoning_content": "fixture reasoning"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 14,
+            "completion_tokens": 7
+          },
+          "trace_id": "fixture-trace"
+        }
+      },
+      "expected": {
+        "answer": "The update shipped on Tuesday.",
+        "requestedModel": "kimi-k3",
+        "reportedModel": "kimi-k3",
+        "finishReason": "stop",
+        "promptTokens": 14,
+        "completionTokens": 7,
+        "traceId": "fixture-trace"
+      },
+      "error": null
+    },
+    {
+      "name": "length_limited",
+      "action": "complete_text",
+      "input": {
+        "prompt": "Length fixture.",
+        "confirmed": true
+      },
+      "route": "/kimi/chat/completions",
+      "request": {
+        "model": "kimi-k3",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Length fixture."
+          }
+        ],
+        "max_tokens": 2048,
+        "stream": false
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "model": "kimi-k3",
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "A partial answer.",
+                "reasoning_content": "fixture reasoning"
+              },
+              "finish_reason": "length"
+            }
+          ],
+          "usage": null,
+          "trace_id": "fixture-trace"
+        }
+      },
+      "expected": {
+        "answer": "A partial answer.",
+        "requestedModel": "kimi-k3",
+        "reportedModel": "kimi-k3",
+        "finishReason": "length",
+        "promptTokens": null,
+        "completionTokens": null,
+        "traceId": "fixture-trace"
+      },
+      "error": null
+    },
+    {
+      "name": "unexpected_model",
+      "action": "complete_text",
+      "input": {
+        "prompt": "Model mismatch fixture.",
+        "confirmed": true
+      },
+      "route": "/kimi/chat/completions",
+      "request": {
+        "model": "kimi-k3",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Model mismatch fixture."
+          }
+        ],
+        "max_tokens": 2048,
+        "stream": false
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "model": "unexpected",
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "Unverified answer.",
+                "reasoning_content": "fixture reasoning"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": null,
+          "trace_id": "fixture-trace"
+        }
+      },
+      "expected": null,
+      "error": "unexpected model"
+    },
+    {
+      "name": "no_final_text",
+      "action": "complete_text",
+      "input": {
+        "prompt": "Missing answer fixture.",
+        "confirmed": true
+      },
+      "route": "/kimi/chat/completions",
+      "request": {
+        "model": "kimi-k3",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Missing answer fixture."
+          }
+        ],
+        "max_tokens": 2048,
+        "stream": false
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "model": "kimi-k3",
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": null,
+                "reasoning_content": "fixture reasoning"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": null,
+          "trace_id": "fixture-trace"
+        }
+      },
+      "expected": null,
+      "error": "usable final text completion"
+    },
+    {
+      "name": "rate_limited_once",
+      "action": "complete_text",
+      "input": {
+        "prompt": "Rate limit fixture.",
+        "confirmed": true
+      },
+      "route": "/kimi/chat/completions",
+      "request": {
+        "model": "kimi-k3",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Rate limit fixture."
+          }
+        ],
+        "max_tokens": 2048,
+        "stream": false
+      },
+      "response": {
+        "status": 429,
+        "body": {
+          "error": "fixture rate limit"
+        }
+      },
+      "expected": null,
+      "error": "HTTP 429"
+    },
+    {
+      "name": "requires_confirmation",
+      "action": "complete_text",
+      "input": {
+        "prompt": "Unconfirmed fixture.",
+        "confirmed": false
+      },
+      "route": "/kimi/chat/completions",
+      "request": null,
+      "response": null,
+      "expected": null,
+      "error": "Confirm the billable request"
+    }
+  ]
+}
