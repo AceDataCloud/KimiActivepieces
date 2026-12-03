@@ -35,7 +35,7 @@
             "pieceName": "@acedatacloud/piece-kimi",
             "actionName": "complete_text",
             "sampleData": {},
-            "pieceVersion": "0.1.0",
+            "pieceVersion": "0.1.1",
             "propertySettings": {
               "prompt": {
                 "type": "MANUAL"
